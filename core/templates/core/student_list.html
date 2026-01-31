@@ -1,0 +1,38 @@
+ {% extends "core/base.html" %}
+ <p>
+    welcome, {{request.user.username}} |
+    <a href ="{% url 'logout'%}"></a>
+ </p>
+ 
+ {% if messages %}
+     {% for message in messages %}
+         <p "{{message.tags}} ">{{message}}</p>
+         
+     {% endfor %}
+  {% endif %}
+ 
+  {% block title %}students{% endblock %}
+
+ {% block content %}
+ {% if perms.core.add_student %}
+ <a href =" {% url "add_student" %}"> ADD Student </a>
+ {% endif%}
+ <h1>student list</h1>
+
+ <ul>
+    {% for student in students %}
+        <li>{{student.name}} <br> {{student.age}} <br> {{ student.email}} <br> {{student.classroom.name}}</li>
+        {% if perms.core.change_student %}
+           <a href="{% url 'edit_student' student.pk %}">Edit</a>
+        {% endif %}
+         
+        {% if perms.core.delete_student %}
+              <a href="{% url 'delete_student' student.pk %}">Delete</a>
+        {% endif %}
+    
+    {% empty%}
+        <li> student not found</li>
+    {% endfor%}
+    
+ </ul>
+ {% endblock %}

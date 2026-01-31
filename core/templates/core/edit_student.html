@@ -1,0 +1,14 @@
+{% extends "core/base.html"%}
+{% block title %} EDIT STUDENT {% endblock %}
+
+{% block content %}
+<h3>Edit student</h3>
+
+<form method = "post">
+    {%csrf_token %}
+    {{form.as_p}}
+    
+    
+    <button type="submit">Update</button>
+</form>
+{% endblock %}

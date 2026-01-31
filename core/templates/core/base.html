@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title%}My site{% endblock %}</title>
+    <link rel = "stylesheet" href = {% static 'core/style.css'%}>
+</head>
+<body>
+<header>
+    <h1>My Django Website</h1>
+    <hr>
+</header>
+
+{% block content%}{% endblock %}
+
+</body>
+</html>
